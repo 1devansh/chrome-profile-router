@@ -85,9 +85,9 @@ test('the prompt naming a profile wins over rules', () => {
 })
 
 test('the gate message names the device id, or says to connect', () => {
-  const paired = gateMessage(profiles, {}, { profile: profiles[1]!, reason: 'a rule', isExplicit: false }, 'why')
+  const paired = gateMessage(profiles, {}, { profile: profiles[1]!, reason: 'a rule', isExplicit: false, source: 'rule' }, 'why')
   expect(paired).toContain(`select_browser with deviceId ${B}`)
-  const unpaired = gateMessage(profiles, {}, { profile: profiles[2]!, reason: 'a rule', isExplicit: false }, 'why')
+  const unpaired = gateMessage(profiles, {}, { profile: profiles[2]!, reason: 'a rule', isExplicit: false, source: 'rule' }, 'why')
   expect(unpaired).toContain('never connected')
   expect(gateMessage(profiles, {}, undefined, 'why')).toContain('AskUserQuestion')
   expect(gateMessage(profiles, { showEmails: false }, undefined, 'why')).not.toContain('@')

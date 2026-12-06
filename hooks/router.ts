@@ -12,6 +12,7 @@ export type Config = {
   strict?: boolean
   showEmails?: boolean
   rules?: Rule[]
+  projects?: Record<string, string>
   pins?: Record<string, string>
   userDataDirs?: string[]
   extensionId?: string
@@ -31,6 +32,7 @@ export type Recommendation = {
   profile: Profile
   reason: string
   isExplicit: boolean
+  source: 'prompt' | 'project' | 'rule' | 'default'
 }
 
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
@@ -105,6 +107,32 @@ export function profilesFromLocalState(
 
 const norm = (s: string) => s.trim().toLowerCase()
 
+const slashed = (p: string) => p.replace(/\\/g, '/').replace(/\/+$/, '')
+
+/** A folder path as compared: forward slashes, no trailing slash, and on
+ * Windows (a drive letter) case ignored. */
+export function folderKey(path: string): string {
+  const s = slashed(path.trim())
+  return /^[a-z]:\//i.test(s) ? s.toLowerCase() : s
+}
+
+/** The profile bound to the deepest folder holding `cwd`, if any. */
+export function projectProfileName(
+  config: Config,
+  cwd: string,
+): { name: string; folder: string } | undefined {
+  const here = folderKey(cwd)
+  let best: { name: string; folder: string } | undefined
+  for (const [folder, name] of Object.entries(config.projects ?? {})) {
+    const key = folderKey(folder)
+    const isInside = here === key || here.startsWith(`${key}/`)
+    if (isInside && (best === undefined || key.length > folderKey(best.folder).length)) {
+      best = { name, folder }
+    }
+  }
+  return best
+}
+
 /** Finds a profile by display name, folder name or email, case ignored. */
 export function findProfile(profiles: Profile[], ref: string): Profile | undefined {
   const want = norm(ref)
@@ -166,23 +194,33 @@ export function explicitProfile(all: Profile[], text: string): Profile | undefin
   return undefined
 }
 
-/** Which profile this prompt should use, and why; undefined when nothing says. */
+/**
+ * Which profile this prompt should use, and why; undefined when nothing says.
+ * Order: a profile the prompt names, the project folder's profile, the first
+ * keyword rule that matches, the default.
+ */
 export function recommend(
   profiles: Profile[],
   config: Config,
   text: string,
+  cwd?: string,
 ): Recommendation | undefined {
   const named = explicitProfile(profiles, text)
-  if (named) return { profile: named, reason: 'the prompt names this profile', isExplicit: true }
+  if (named) return { profile: named, reason: 'the prompt names this profile', isExplicit: true, source: 'prompt' }
+  const project = cwd === undefined ? undefined : projectProfileName(config, cwd)
+  const bound = project && findProfile(profiles, project.name)
+  if (project && bound) {
+    return { profile: bound, reason: `the profile set for the project folder ${project.folder}`, isExplicit: false, source: 'project' }
+  }
   for (const rule of config.rules ?? []) {
     const hit = (rule.keywords ?? []).find(k => keywordMatches(k, text))
     if (hit === undefined) continue
     const profile = findProfile(profiles, rule.profile)
-    if (profile) return { profile, reason: `the rule in their chrome-profiles.json for "${hit}"`, isExplicit: false }
+    if (profile) return { profile, reason: `their keyword rule for "${hit}"`, isExplicit: false, source: 'rule' }
   }
   if (config.default) {
     const profile = findProfile(profiles, config.default)
-    if (profile) return { profile, reason: 'the default profile in their chrome-profiles.json', isExplicit: false }
+    if (profile) return { profile, reason: 'their default profile', isExplicit: false, source: 'default' }
   }
   return undefined
 }
@@ -216,6 +254,7 @@ export function gateMessage(
   config: Config,
   rec: Recommendation | undefined,
   why: string,
+  rememberTool = 'the chrome-profile-router remember tool',
 ): string {
   const showEmails = config.showEmails !== false
   const lines = [
@@ -237,7 +276,7 @@ export function gateMessage(
     )
   } else {
     lines.push(
-      'The user has set no rule or default that covers this task. Ask the user which profile to use with AskUserQuestion, one option per profile above that has a deviceId (label: the profile name), then call select_browser with its deviceId. Mention that they can make the choice permanent with a rule in their chrome-profiles.json (/chrome-profiles init creates one).',
+      `The user has set nothing that covers this task. Ask the user which profile to use with AskUserQuestion, one option per profile above that has a deviceId (label: the profile name), then call select_browser with its deviceId. Then offer once, in one line, to remember the choice: for this project folder, as their default, or for keywords from this task. If they say yes, call ${rememberTool}.`,
     )
   }
   lines.push(

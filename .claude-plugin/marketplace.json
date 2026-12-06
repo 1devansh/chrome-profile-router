@@ -7,7 +7,8 @@
     {
       "name": "chrome-profile-router",
       "source": "./",
-      "description": "Makes Claude in Chrome use the right Chrome profile."
+      "description": "Makes Claude in Chrome use the right Chrome profile.",
+      "version": "0.2.0"
     }
   ],
   "description": "Makes Claude in Chrome use the right Chrome profile."
