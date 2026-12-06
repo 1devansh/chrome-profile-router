@@ -1,0 +1,15 @@
+{
+  "name": "chrome-profile-router",
+  "version": "0.1.0",
+  "description": "Makes Claude in Chrome use the right Chrome profile: names each connected browser by its profile, routes tasks to profiles by your rules, and stops Claude acting in Chrome before it has picked one.",
+  "author": {
+    "name": "1devansh"
+  },
+  "license": "MIT",
+  "keywords": [
+    "chrome",
+    "claude-in-chrome",
+    "browser",
+    "profiles"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "chrome-profile-router",
+  "owner": {
+    "name": "1devansh"
+  },
+  "plugins": [
+    {
+      "name": "chrome-profile-router",
+      "source": "./",
+      "description": "Makes Claude in Chrome use the right Chrome profile."
+    }
+  ],
+  "description": "Makes Claude in Chrome use the right Chrome profile."
+}
