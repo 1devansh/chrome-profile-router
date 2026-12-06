@@ -59,7 +59,7 @@ A profile can be named by its display name, as Chrome shows it ("My Side Project
 
 For each prompt, the first of these that applies picks the profile:
 
-1. **The prompt names one:** "use the Work profile", "in my Personal chrome profile", "profile: Work", "use the me@company.com profile".
+1. **The prompt names one:** "use the Work profile", "in my Personal chrome profile", "profile: Work", "use the me@company.com profile". Claude also understands plainer wording like "open this in Personal" by itself, and is told that what you say in the current message always beats your saved settings.
 2. **The project folder:** the session's project folder, or the nearest parent folder, has a profile set with `use`.
 3. **A keyword rule:** the first rule with a keyword in the prompt. Keywords match whole words, case ignored.
 4. **Your default.**
@@ -130,6 +130,10 @@ claude plugin validate .
 claude plugin test .
 claude --plugin-dir .      # run a session with your working copy loaded
 ```
+
+## Support
+
+If this saved you some wrong-profile mix-ups, you can [buy me a coffee](https://buymeacoffee.com/1devanshbuilds). Bug reports and pull requests are welcome too.
 
 ## License
 

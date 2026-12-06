@@ -266,7 +266,7 @@ export function gateMessage(
   ]
   if (rec?.profile.deviceId) {
     lines.push(
-      `The user has already chosen the profile for this task (${rec.reason}): ${label(rec.profile, showEmails)}. Call select_browser with deviceId ${rec.profile.deviceId}, then retry. This is the user's standing choice, so do not ask again.`,
+      `The user has already chosen the profile for this task (${rec.reason}): ${label(rec.profile, showEmails)}. Call select_browser with deviceId ${rec.profile.deviceId}, then retry. Do not ask again${rec.source === 'prompt' ? '' : ", unless the user's current message names a different profile: what the user says now always beats their saved settings"}.`,
     )
   } else if (rec) {
     lines.push(

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- **What you say now beats your saved settings.** When a default, project or keyword picks a profile, Claude is now told that a different profile named in your current message ("open this in Personal") wins. Before, the message called the saved choice final, which could push Claude to ignore what you just asked for.
+
 ## 0.2.0
 
 Setting up no longer means editing a JSON file.

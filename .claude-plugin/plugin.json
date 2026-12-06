@@ -1,6 +1,6 @@
 {
   "name": "chrome-profile-router",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Makes Claude in Chrome use the right Chrome profile: names each browser by its profile, makes Claude choose before acting, and remembers your choices per project, keyword or default.",
   "author": {
     "name": "1devansh"
