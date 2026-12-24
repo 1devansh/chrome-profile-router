@@ -93,6 +93,7 @@ async function userDataDirs($: $, config: Config): Promise<[string, string][]> {
       ['Chromium', `${app}/Chromium`],
       ['Brave', `${app}/BraveSoftware/Brave-Browser`],
       ['Edge', `${app}/Microsoft Edge`],
+      ['Dia', `${app}/Dia/User Data`],
     ]
   }
   const cfg = `${home}/.config`
@@ -424,7 +425,9 @@ export const register: Register = on => {
     }
     const { profiles: list } = await fresh($)
     const base = rec ?? recommend(list, config, '', await projectRoot($))
-    const current = base && { ...base, profile: findProfile(list, base.profile.dir) ?? base.profile }
+    // Match the browser too: Chrome and Dia can both have a "Default" folder.
+    const now = base && list.find(p => p.browser === base.profile.browser && p.dir === base.profile.dir)
+    const current = base && { ...base, profile: now ?? base.profile }
     const why =
       selected === undefined
         ? 'no Chrome browser has been chosen for this task yet, and the one in use may be the wrong profile.'

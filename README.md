@@ -106,7 +106,7 @@ The file is read again on every prompt, so changes apply immediately.
 
 ## Browsers and systems
 
-The mod looks for Chrome, Chrome Beta, Chrome Canary, Chromium, Brave and Edge in their standard folders on Windows, macOS and Linux. It has been tested live on Windows with Chrome. The macOS and Linux paths follow Chrome's documented locations but haven't been tested yet. Reports are welcome.
+The mod looks for Chrome, Chrome Beta, Chrome Canary, Chromium, Brave and Edge in their standard folders on Windows, macOS and Linux, and for Dia on macOS. It has been tested live on Windows with Chrome, and on macOS with Chrome and Dia. The Linux paths, and those for the other browsers on macOS, follow the documented locations but haven't been tested yet. Reports are welcome.
 
 ## Known limits
 
