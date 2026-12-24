@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Dia on macOS.** Profiles in the Dia browser are found without setting `userDataDirs`.
+- **Same folder name in two browsers.** When the chosen profile's folder name also exists in another browser (both have a `Default`), Claude is now given the chosen browser's device id. Before, it could be given the other browser's.
+
 ## 0.2.1
 
 - **What you say now beats your saved settings.** When a default, project or keyword picks a profile, Claude is now told that a different profile named in your current message ("open this in Personal") wins. Before, the message called the saved choice final, which could push Claude to ignore what you just asked for.
